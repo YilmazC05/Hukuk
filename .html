@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Hukuk Yanımda — Hukuki İlk Yardım Prototipi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; }
+    .tab-active { background: #0f172a; color: #ffffff; }
+    .tab-idle { background: #e2e8f0; color: #334155; }
+    .tab-idle:hover { background: #cbd5e1; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 0.75rem; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+    @media print {
+      header, nav, .no-print { display: none !important; }
+      body { background: #fff; }
+      .print-area { border: none !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Üst Başlık -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-lg">H</div>
+        <div>
+          <h1 class="font-bold text-base leading-tight">Hukuk Yanımda</h1>
+          <p class="text-[11px] text-slate-300 leading-tight">Hukuki İlk Yardım &amp; Süreç Rehberi (Prototip)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="hidden sm:inline-flex items-center gap-1 text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-full">
+          ● Anonim Kullanım Aktif
+        </span>
+        <span class="text-[11px] bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700">
+          Simülasyon Modu
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- İnce KVKK Şeridi -->
+  <div class="bg-amber-50 border-b border-amber-200 text-amber-900 text-xs no-print">
+    <div class="max-w-6xl mx-auto px-4 py-1.5 flex items-center justify-between gap-3 flex-wrap">
+      <span><strong>KVKK Notu:</strong> T.C. No, telefon, IBAN veya açık adres yazmayın. Girilen hassas veriler tarayıcınızda otomatik maskelenir.</span>
+      <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium">
+        <input type="checkbox" id="maskToggle" checked class="accent-slate-900 rounded" />
+        Otomatik Maskeleme
+      </label>
+    </div>
+  </div>
+
+  <!-- 8 Modül Navigasyonu -->
+  <nav class="bg-white border-b border-slate-200 overflow-x-auto no-print">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex gap-2 min-w-max">
+      <button onclick="switchTab('asistan')" id="btn-asistan" class="tab-btn tab-active px-3.5 py-1.5 rounded-lg text-sm font-medium transition">1. Hukuk Asistanı</button>
+      <button onclick="switchTab('surec')" id="btn-surec" class="tab-btn tab-idle px-3.5 py-1.5 rounded-lg text-sm font-medium transition">2. Süreç Rehberi</button>
+      <button onclick="switchTab('dilekce')" id="btn-dilekce" class="tab-btn tab-idle px-3.5 py-1.5 rounded-lg text-sm font-medium transition">3. Dilekçe Merkezi</button>
+      <button onclick="switchTab('surelerim')" id="btn-surelerim" class="tab-btn tab-idle px-3.5 py-1.5 rounded-lg text-sm font-medium transition">4. Sürelerim</button>
+      <button onclick="switchTab('kutuphane')" id="btn-kutuphane" class="tab-btn tab-idle px-3.5 py-1.5 rounded-lg text-sm font-medium transition">5. Kütüphane</button>
+      <button onclick="switchTab('dosyalarim')" id="btn-dosyalarim" class="tab-btn tab-idle px-3.5 py-1.5 rounded-lg text-sm font-medium transition">6. Dosyalarım</button>
+      <button onclick="switchTab('hesabim')" id="btn-hesabim" class="tab-btn tab-idle px-3.5 py-1.5 rounded-lg text-sm font-medium transition">7. Hesabım &amp; Gizlilik</button>
+      <button onclick="switchTab('admin')" id="btn-admin" class="tab-btn tab-idle px-3.5 py-1.5 rounded-lg text-sm font-medium transition">8. Yönetim</button>
+    </div>
+  </nav>
+
+  <!-- Ana İçerik -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+
+    <!-- 1. HUKUK ASİSTANI -->
+    <section id="tab-asistan" class="tab-panel space-y-5">
+      <div class="card p-5 space-y-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Başına Ne Geldi?</h2>
+          <p class="text-sm text-slate-600">Sorununu günlük dille anlat veya aşağıdaki hızlı başlangıç kartlarından birini seç. Sistem olayı sınıflandırır, yol haritasını ve haklarını 7 başlıkta çıkarır.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <button onclick="loadScenario('ifade')" class="text-left p-3 rounded-lg border border-slate-200 hover:border-slate-900 hover:bg-slate-50 transition">
+            <div class="font-semibold text-sm">Karakol / İfade Çağrısı</div>
+            <div class="text-xs text-slate-500 mt-0.5">Şüpheli/tanık/müşteki süreci</div>
+          </button>
+          <button onclick="loadScenario('dolandiricilik')" class="text-left p-3 rounded-lg border border-slate-200 hover:border-slate-900 hover:bg-slate-50 transition">
+            <div class="font-semibold text-sm">Dolandırıcılık / IBAN</div>
+            <div class="text-xs text-slate-500 mt-0.5">Bilişim ve banka şikayeti</div>
+          </button>
+          <button onclick="loadScenario('kira')" class="text-left p-3 rounded-lg border border-slate-200 hover:border-slate-900 hover:bg-slate-50 transition">
+            <div class="font-semibold text-sm">Kira / Tahliye Talebi</div>
+            <div class="text-xs text-slate-500 mt-0.5">İhtarname, artış ve tahliye</div>
+          </button>
+          <button onclick="loadScenario('tuketici')" class="text-left p-3 rounded-lg border border-slate-200 hover:border-slate-900 hover:bg-slate-50 transition">
+            <div class="font-semibold text-sm">Tüketici / Ayıplı Mal</div>
+            <div class="text-xs text-slate-500 mt-0.5">İade, değişim ve hakem heyeti</div>
+          </button>
+        </div>
+
+        <textarea id="issueInput" rows="4" class="w-full rounded-lg border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" placeholder="Örn: Dün internetten bir ürün almak için IBAN'a para gönderdim, satıcı beni engelledi..."></textarea>
+
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <p class="text-xs text-slate-500">Bu ekran yerel kural tabanlı simülasyonla çalışır; gerçek API anahtarı içermez.</p>
+          <button onclick="analyzeIssue()" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2 rounded-lg text-sm font-semibold transition">
+            Değerlendir &amp; Yol Haritası Çıkar
+          </button>
+        </div>
+      </div>
+
+      <!-- 7 Bölümlü Çıktı -->
+      <div id="assistantOutput" class="hidden card p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3 flex-wrap gap-2">
+          <div>
+            <span id="outCategory" class="text-[11px] font-semibold uppercase tracking-wide bg-slate-900 text-white px-2 py-0.5 rounded">Hukuk Alanı</span>
+            <h3 id="outTitle" class="text-base font-bold mt-1">Ön Değerlendirme Raporu</h3>
+          </div>
+          <button onclick="sendToPetition()" class="text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-slate-950 px-3 py-1.5 rounded-lg transition">
+            Dilekçe Merkezine Aktar →
+          </button>
+        </div>
+
+        <div id="maskedPreviewBox" class="hidden text-xs bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-slate-700">
+          <strong>Maskelenmiş metin özeti:</strong> <span id="maskedPreview"></span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-slate-900 mb-1">1. Sorunun Hukuki Değerlendirmesi</h4>
+            <p id="outSummary" class="text-slate-700 leading-relaxed"></p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-slate-900 mb-1">2. İlgili Hukuki Dayanaklar</h4>
+            <p id="outLaws" class="text-slate-700 leading-relaxed"></p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-slate-900 mb-1">3. Haklarınız</h4>
+            <ul id="outRights" class="list-disc list-inside text-slate-700 space-y-1"></ul>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-slate-900 mb-1">4. İzlenebilecek Adımlar</h4>
+            <ol id="outSteps" class="list-decimal list-inside text-slate-700 space-y-1"></ol>
+          </div>
+          <div class="p-3.5 rounded-lg bg-rose-50 border border-rose-200">
+            <h4 class="font-bold text-rose-900 mb-1">5. Dikkat Edilmesi Gereken Süreler</h4>
+            <p id="outDeadlines" class="text-rose-800 leading-relaxed"></p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-amber-50 border border-amber-200">
+            <h4 class="font-bold text-amber-900 mb-1">6. Kaynak &amp; Teyit Uyarısı</h4>
+            <p id="outSources" class="text-amber-800 leading-relaxed"></p>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-sm">
+          <h4 class="font-bold text-slate-900 mb-1">7. Netleştirilmesi Gereken Ek Sorular</h4>
+          <ul id="outQuestions" class="list-disc list-inside text-slate-700 space-y-1"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SÜREÇ REHBERİ -->
+    <section id="tab-surec" class="tab-panel hidden space-y-4">
+      <div class="card p-5 space-y-4">
+        <h2 class="text-lg font-bold">Adli Safahat &amp; Süreç Haritası</h2>
+        <p class="text-sm text-slate-600">Olaydan kesinleşmeye kadar vatandaşı bekleyen aşamalar. Bir adıma tıklayarak pratik uyarıları görün.</p>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button onclick="showStage(0)" class="stage-btn p-4 rounded-lg border-2 border-slate-900 bg-slate-50 text-left">
+            <div class="text-xs font-bold text-amber-600">ADIM 1</div>
+            <div class="font-bold mt-1">Karakol / İfade</div>
+            <div class="text-xs text-slate-500 mt-1">Tutanak, delil ve ilk başvuru</div>
+          </button>
+          <button onclick="showStage(1)" class="stage-btn p-4 rounded-lg border border-slate-200 hover:border-slate-400 text-left">
+            <div class="text-xs font-bold text-slate-500">ADIM 2</div>
+            <div class="font-bold mt-1">Savcılık / Soruşturma</div>
+            <div class="text-xs text-slate-500 mt-1">Uzlaştırma veya dava kararı</div>
+          </button>
+          <button onclick="showStage(2)" class="stage-btn p-4 rounded-lg border border-slate-200 hover:border-slate-400 text-left">
+            <div class="text-xs font-bold text-slate-500">ADIM 3</div>
+            <div class="font-bold mt-1">Kovuşturma / Dava</div>
+            <div class="text-xs text-slate-500 mt-1">Duruşma, delil ve beyan</div>
+          </button>
+          <button onclick="showStage(3)" class="stage-btn p-4 rounded-lg border border-slate-200 hover:border-slate-400 text-left">
+            <div class="text-xs font-bold text-slate-500">ADIM 4</div>
+            <div class="font-bold mt-1">İtiraz / Kanun Yolu</div>
+            <div class="text-xs text-slate-500 mt-1">Süre kaçırmadan başvuru</div>
+          </button>
+        </div>
+
+        <div id="stageDetail" class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- 3. DİLEKÇE MERKEZİ -->
+    <section id="tab-dilekce" class="tab-panel hidden space-y-4">
+      <div class="grid lg:grid-cols-2 gap-5">
+        <div class="card p-5 space-y-3 no-print">
+          <h2 class="text-lg font-bold">Dilekçe Atölyesi</h2>
+          <p class="text-xs text-slate-600">Bilgileri doldur, taslağı kopyala veya yazdır. Kişisel alanlar varsayılan olarak boşluklu kalır.</p>
+
+          <div>
+            <label class="text-xs font-semibold text-slate-700">Dilekçe Şablonu</label>
+            <select id="petType" onchange="buildPetition()" class="w-full mt-1 rounded-lg border border-slate-300 p-2 text-sm">
+              <option value="sucduyuru">Cumhuriyet Başsavcılığı Suç Duyurusu</option>
+              <option value="dolandiricilik">Bilişim / IBAN Dolandırıcılığı Şikayeti</option>
+              <option value="kira">Kira İhtarına / Tahliye Talebine Cevap</option>
+              <option value="tuketici">Tüketici Hakem Heyeti Başvurusu</option>
+            </select>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-semibold text-slate-700">İl / İlçe Makam</label>
+              <input id="petCity" oninput="buildPetition()" type="text" placeholder="Örn: DİYARBAKIR" class="w-full mt-1 rounded-lg border border-slate-300 p-2 text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-700">Olay Tarihi</label>
+              <input id="petDate" oninput="buildPetition()" type="date" class="w-full mt-1 rounded-lg border border-slate-300 p-2 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold text-slate-700">Olay Özeti</label>
+            <textarea id="petSummary" oninput="buildPetition()" rows="4" placeholder="Olayı tarih ve sırasıyla kısaca yazın..." class="w-full mt-1 rounded-lg border border-slate-300 p-2 text-sm"></textarea>
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold text-slate-700">Deliller (Dekont, ekran görüntüsü vb.)</label>
+            <input id="petEvidence" oninput="buildPetition()" type="text" placeholder="Örn: Banka dekontu, WhatsApp ekran görüntüleri" class="w-full mt-1 rounded-lg border border-slate-300 p-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="card p-5 space-y-3 print-area">
+          <div class="flex items-center justify-between no-print">
+            <h3 class="font-bold text-sm">Önizleme (Taslak)</h3>
+            <div class="flex gap-2">
+              <button onclick="copyPetition()" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded-lg hover:bg-slate-800">Kopyala</button>
+              <button onclick="window.print()" class="text-xs bg-slate-200 text-slate-900 px-3 py-1.5 rounded-lg hover:bg-slate-300">Yazdır</button>
+            </div>
+          </div>
+          <pre id="petOutput" class="whitespace-pre-wrap text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-lg p-4 leading-relaxed text-slate-800"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SÜRELERİM -->
+    <section id="tab-surelerim" class="tab-panel hidden space-y-4">
+      <div class="card p-5 space-y-4 max-w-2xl">
+        <h2 class="text-lg font-bold">Deterministik Süre Hesaplayıcı</h2>
+        <p class="text-sm text-slate-600">Süre hesapları dil modeline bırakılmaz; tarih kurallarıyla deterministik hesaplanır. Resmî tatil ve adli tatil durumlarını mutlaka e-Devlet/UYAP’tan teyit edin.</p>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-700">Tebliğ / Öğrenme Tarihi</label>
+            <input id="calcDate" type="date" class="w-full mt-1 rounded-lg border border-slate-300 p-2 text-sm" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-700">Süre (Takvim Günü)</label>
+            <select id="calcDays" class="w-full mt-1 rounded-lg border border-slate-300 p-2 text-sm">
+              <option value="7">7 gün (Örn: Ödeme emrine itiraz)</option>
+              <option value="14">14 gün (Örn: İki haftalık itiraz / beyan)</option>
+              <option value="15">15 gün (Örn: İdari başvuru / itiraz örneği)</option>
+              <option value="30">30 gün (Örn: İdari dava / genel süre örneği)</option>
+              <option value="60">60 gün (Örn: İptal davası örneği)</option>
+            </select>
+          </div>
+        </div>
+        <button onclick="calculateDeadline()" class="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-slate-800">Son Günü Hesapla</button>
+        <div id="calcResult" class="hidden p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- 5. KÜTÜPHANE -->
+    <section id="tab-kutuphane" class="tab-panel hidden space-y-4">
+      <div class="card p-5 space-y-3">
+        <h2 class="text-lg font-bold">Hukuk Kütüphanesi — Cep Kartları</h2>
+        <p class="text-sm text-slate-600">En sık karıştırılan kavramların sade Türkçe karşılıkları.</p>
+        <div class="grid md:grid-cols-2 gap-3 text-sm">
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <h3 class="font-bold">Takipsizlik (KYOK)</h3>
+            <p class="text-slate-600 mt-1">Savcılığın yeterli şüphe görmeyerek dava açmama kararıdır. Tebliğden sonra yasal sürede sulh ceza hâkimliğine itiraz edilebilir.</p>
+          </div>
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <h3 class="font-bold">Uzlaştırma</h3>
+            <p class="text-slate-600 mt-1">Belirli suçlarda tarafsız bir uzlaştırmacı aracılığıyla dava açılmadan anlaşma yoludur. Anlaşma zorunlu değildir.</p>
+          </div>
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <h3 class="font-bold">İhtarname</h3>
+            <p class="text-slate-600 mt-1">Karşı tarafa hak veya borcu resmî olarak bildiren yazıdır. Çoğu zaman sürelerin başlangıcı sayıldığı için saklanmalıdır.</p>
+          </div>
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <h3 class="font-bold">Hak Düşürücü Süre</h3>
+            <p class="text-slate-600 mt-1">Süresi geçince hakkın tamamen kaybedilmesine yol açan süredir. Tebligat tarihinin zarfıyla saklanması kritiktir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DOSYALARIM -->
+    <section id="tab-dosyalarim" class="tab-panel hidden">
+      <div class="card p-6 text-center space-y-2 max-w-xl mx-auto">
+        <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Üyelik Modülü (Faz 2)</span>
+        <h2 class="text-lg font-bold">Dosyalarım</h2>
+        <p class="text-sm text-slate-600">Anonim soru sormak her zaman ücretsizdir. Geçmiş sohbetlerinizi, belge eklerinizi ve süre kayıtlarınızı tek dosyada saklamak için ileride üyelik girişi bu ekranda açılacaktır.</p>
+      </div>
+    </section>
+
+    <!-- 7. HESABIM & GİZLİLİK -->
+    <section id="tab-hesabim" class="tab-panel hidden">
+      <div class="card p-5 space-y-3 max-w-2xl">
+        <h2 class="text-lg font-bold">Hesabım ve Gizlilik İlkeleri</h2>
+        <ul class="list-disc list-inside text-sm text-slate-700 space-y-1.5">
+          <li>Bu prototipte hiçbir veri sunucuya gönderilmez; tüm işlemler tarayıcınızda çalışır.</li>
+          <li>Platform avukatlık veya hukuki mütalaa vermez; bilgilendirme ve taslak hazırlama aracıdır.</li>
+          <li>Gerçek API bağlantısına geçildiğinde anahtarlar istemci tarafında değil, sunucu/Worker katmanında saklanacaktır.</li>
+          <li>Kritik ceza ve hak kaybı riski içeren süreçlerde mutlaka bir avukattan destek alınmalıdır.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. YÖNETİM PANELİ -->
+    <section id="tab-admin" class="tab-panel hidden">
+      <div class="card p-5 space-y-3">
+        <h2 class="text-lg font-bold">Yönetim Paneli (İskelet)</h2>
+        <p class="text-sm text-slate-600">Canlı sürüme geçildiğinde bu modülden mevzuat güncellemeleri, AI Gateway kota durumu ve doğrulama kuralları yönetilecektir.</p>
+        <div class="grid sm:grid-cols-3 gap-3 text-sm">
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><div class="text-xs text-slate-500">AI Bağlantısı</div><div class="font-bold mt-0.5">Bağlı Değil (Simülasyon)</div></div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><div class="text-xs text-slate-500">Veritabanı / RAG</div><div class="font-bold mt-0.5">Hazırlık Aşamasında</div></div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><div class="text-xs text-slate-500">Bütçe Modu</div><div class="font-bold mt-0.5">Sıfır Maliyet Prototip</div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500 no-print">
+    Hukuk Yanımda — Tıklanabilir Prototip (Avukatlık / hukuki danışmanlık hizmeti değildir; resmî kaynaklardan teyit ediniz.)
+  </footer>
+
+  <script>
+    const SCENARIOS = {
+      ifade: {
+        category: "Ceza Hukuku / Soruşturma",
+        title: "Karakol / İfade Çağrısı Ön Rehberi",
+        text: "Karakoldan ifade için arandım. Olayın ne olduğunu tam bilmiyorum, nasıl hareket etmeliyim?",
+        summary: "İfade vermeye çağrılma tek başına suçlu olduğunuz anlamına gelmez; şüpheli, tanık veya bilgi sahibi olarak çağrılıyor olabilirsiniz.",
+        laws: "CMK (Ceza Muhakemesi Kanunu) kapsamında ifade alma, müdafi (avukat) yardımı ve susma hakkı ilkeleri geçerlidir.",
+        rights: ["Öncelikle hangi sıfatla çağrıldığınızı öğrenme hakkı", "Şüpheli sıfatında susma ve avukat talep etme hakkı", "İfade tutanağını okumadan imzalamama ve bir örneğini isteme hakkı"],
+        steps: ["Çağrının resmî olduğundan ve hangi birimden geldiğinden emin olun.", "Olayla ilgili tarih, mesaj ve dekontları sıraya koyun.", "Tutanakta yazılanların anlattıklarınızla birebir örtüştüğünü kontrol edip imzalayın."],
+        deadlines: "Tebliğ edilen bir çağrı veya karar varsa üzerindeki tarihleri hemen Sürelerim sekmesinde kontrol edin.",
+        sources: "Bu metin bilgilendirme amaçlıdır. Güncel CMK hükümlerini mevzuat.gov.tr ve e-Devlet/UYAP üzerinden teyit edin.",
+        questions: ["Sıfatınız şüpheli mi, müşteki mi, tanık mı?", "Yazılı tebligat veya UYAP SMS bildirimi aldınız mı?"]
+      },
+      dolandiricilik: {
+        category: "Bilişim / Ceza Hukuku",
+        title: "Dolandırıcılık & IBAN Havale Şikayeti",
+        text: "İnternetten ürün almak için IBAN'a para gönderdim, satıcı ürünü göndermedi ve beni engelledi.",
+        summary: "Karşı tarafın ödeme alıp iletişimi kesmesi, somut olaya göre dolandırıcılık veya hukuki uyuşmazlık kapsamında değerlendirilebilir.",
+        laws: "TCK (Türk Ceza Kanunu) dolandırıcılık / bilişim sistemlerinin kullanılması hükümleri ve banka itiraz mekanizmaları incelenmelidir.",
+        rights: ["Bankanıza hızlıca işlem itirazı / bildirim yapma hakkı", "Cumhuriyet Başsavcılığına veya kolluğa suç duyurusunda bulunma hakkı", "Delillerin tespitini ve ilgili hesapların incelenmesini talep etme hakkı"],
+        steps: ["Mesajlaşmaları kırpmadan, tarih ve numara görünecek şekilde ekran görüntüsü alın.", "Bankanızla hemen iletişime geçip dekont ve işlem numarasını saklayın.", "Dilekçe Merkezinden suç duyurusu taslağını oluşturup eklerle savcılığa/karakola başvurun."],
+        deadlines: "Delillerin silinmemesi ve hesap hareketlerinin izlenmesi için vakit kaybetmeden aynı gün başvuru önerilir.",
+        sources: "Kesin madde numarası ve emsal karar için mevzuat.gov.tr üzerinden güncel metni teyit edin.",
+        questions: ["Ödeme kredi kartıyla mı, EFT/FAST ile mi yapıldı?", "İlanın linki ve satıcı telefon/hesap bilgileri elinizde mi?"]
+      },
+      kira: {
+        category: "Borçlar / Kira Hukuku",
+        title: "Kira Artışı & Tahliye Talebi",
+        text: "Ev sahibi kira dönemim dolmadan çıkmamı istiyor ve yüksek artış talep ediyor. Ne yapmalıyım?",
+        summary: "Kira sözleşmesi devam ederken ev sahibinin tek taraflı tahliye talebi tek başına yeterli değildir; kanunda sayılı sebepler ve usuller aranır.",
+        laws: "TBK (Türk Borçlar Kanunu) kira hükümleri ve zorunlu arabuluculuk kuralları geçerlidir.",
+        rights: ["Yazılı ihtar veya dava olmadan evden çıkmama hakkı", "Ödemeleri banka üzerinden açıklama yazarak yapma hakkı", "Hukuka aykırı taleplere yazılı itiraz hakkı"],
+        steps: ["Kira sözleşmenizi ve geçmiş ödeme dekontlarınızı toplayın.", "Size gelen yazılı ihtarnamenin tebliğ zarfını/tarihini saklayın.", "Sözlü tartışma yerine yazılı iletişim ve gerektiğinde arabuluculuk yolunu izleyin."],
+        deadlines: "Noter ihtarnamesi veya icra/tahliye tebligatı geldiyse üzerindeki yasal itiraz süresini kaçırmayın.",
+        sources: "Güncel yasal artış oranları ve tahliye şartları için resmî kaynakları kontrol edin.",
+        questions: ["Sözleşmeniz kaç yıllık ve başlangıç tarihi nedir?", "Noterden yazılı bir ihtarname tebliğ edildi mi?"]
+      },
+      tuketici: {
+        category: "Tüketici Hukuku",
+        title: "Ayıplı Mal / Hizmet ve İade",
+        text: "Aldığım ürün bozuk çıktı, firma iade veya değişim talebimi reddediyor.",
+        summary: "Ayıplı mal durumunda tüketicinin bedel iadesi, ayıp oranında indirim, ücretsiz onarım veya misliyle değişim gibi seçimlik hakları bulunur.",
+        laws: "6502 sayılı Tüketicinin Korunması Hakkında Kanun çerçevesindeki tüketici hakları ve Tüketici Hakem Heyeti başvurusu incelenmelidir.",
+        rights: ["Onarım, değişim, indirim veya sözleşmeden dönme haklarından birini seçme", "Ücretsiz olarak e-Devlet/TÜBİS üzerinden Hakem Heyetine başvurma hakkı"],
+        steps: ["Fatura, garanti belgesi ve ürün arızasını gösteren fotoğraf/videoları saklayın.", "Satıcıya yazılı (e-posta/mesaj) talebinizi iletip yanıtını belgeleyin.", "Çözüm olmazsa Dilekçe Merkezinden Hakem Heyeti taslağını hazırlayıp e-Devlet’ten başvurun."],
+        deadlines: "Garanti ve yasal bildirim sürelerini fatura tarihine göre kontrol edin.",
+        sources: "Tüketici Hakem Heyeti parasal sınırları her yıl güncellenir; resmî kaynaklardan teyit edin.",
+        questions: ["Ürün ne zaman alındı ve faturası mevcut mu?", "Satıcıya yazılı olarak başvurdunuz mu?"]
+      }
+    };
+
+    const STAGES = [
+      { title: "Adım 1 — Karakol / İfade", body: "İlk tutanak, delil teslimi ve ifade aşamasıdır. <strong>Altın kural:</strong> Okumadığınız tutanağı imzalamayın, ekran görüntülerini kırpmadan saklayın ve hangi sıfatla çağrıldığınızı sorun." },
+      { title: "Adım 2 — Savcılık / Soruşturma", body: "Dosya savcılıkta incelenir. Delil toplama, uzlaştırma veya kovuşturmaya yer olmadığı (takipsizlik) kararı çıkabilir. Tebligat zarflarındaki tarihleri atmayın." },
+      { title: "Adım 3 — Kovuşturma / Dava", body: "İddianame kabul edilirse veya hukuk davası açılırsa duruşma aşaması başlar. Tüm beyan ve delillerin yazılı/düzenli sunulması hak kaybını önler." },
+      { title: "Adım 4 — İtiraz / Kanun Yolu", body: "Karara karşı istinaf, temyiz veya itiraz süreleri çok kısadır. Tebliğ tarihini Sürelerim sekmesine girip takip edin." }
+    ];
+
+    let activeScenarioKey = "sucduyuru";
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(el => {
+        el.classList.remove('tab-active');
+        el.classList.add('tab-idle');
+      });
+      document.getElementById('tab-' + name).classList.remove('hidden');
+      const btn = document.getElementById('btn-' + name);
+      btn.classList.remove('tab-idle');
+      btn.classList.add('tab-active');
+    }
+
+    function maskSensitive(text) {
+      return text
+        .replace(/\b[1-9]\d{10}\b/g, "[T.C. GİZLENDİ]")
+        .replace(/\bTR\d{2}\s?(?:\d{4}\s?){5}\d{2}\b/gi, "[IBAN GİZLENDİ]")
+        .replace(/\b0?5\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}\b/g, "[TEL GİZLENDİ]");
+    }
+
+    function loadScenario(key) {
+      activeScenarioKey = key;
+      document.getElementById('issueInput').value = SCENARIOS[key].text;
+      analyzeIssue(key);
+    }
+
+    function detectScenario(text) {
+      const t = text.toLowerCase();
+      if (t.includes('iban') || t.includes('dolandır') || t.includes('engelle')) return 'dolandiricilik';
+      if (t.includes('kira') || t.includes('ev sahibi') || t.includes('tahliye')) return 'kira';
+      if (t.includes('ürün') || t.includes('bozuk') || t.includes('iade') || t.includes('garanti')) return 'tuketici';
+      return 'ifade';
+    }
+
+    function analyzeIssue(forcedKey) {
+      const raw = document.getElementById('issueInput').value.trim();
+      if (!raw) { alert("Lütfen önce sorununuzu kısaca yazın veya bir hazır kart seçin."); return; }
+
+      const shouldMask = document.getElementById('maskToggle').checked;
+      const processed = shouldMask ? maskSensitive(raw) : raw;
+      const key = forcedKey || detectScenario(raw);
+      activeScenarioKey = key;
+      const data = SCENARIOS[key];
+
+      document.getElementById('outCategory').textContent = data.category;
+      document.getElementById('outTitle').textContent = data.title;
+      document.getElementById('outSummary').textContent = data.summary;
+      document.getElementById('outLaws').textContent = data.laws;
+      document.getElementById('outDeadlines').textContent = data.deadlines;
+      document.getElementById('outSources').textContent = data.sources;
+
+      const fillList = (id, arr) => {
+        document.getElementById(id).innerHTML = arr.map(i => `<li>${i}</li>`).join('');
+      };
+      fillList('outRights', data.rights);
+      fillList('outSteps', data.steps);
+      fillList('outQuestions', data.questions);
+
+      const previewBox = document.getElementById('maskedPreviewBox');
+      if (shouldMask && processed !== raw) {
+        previewBox.classList.remove('hidden');
+        document.getElementById('maskedPreview').textContent = processed;
+      } else {
+        previewBox.classList.add('hidden');
+      }
+
+      document.getElementById('assistantOutput').classList.remove('hidden');
+    }
+
+    function sendToPetition() {
+      const map = { ifade: 'sucduyuru', dolandiricilik: 'dolandiricilik', kira: 'kira', tuketici: 'tuketici' };
+      document.getElementById('petType').value = map[activeScenarioKey] || 'sucduyuru';
+      document.getElementById('petSummary').value = document.getElementById('maskToggle').checked
+        ? maskSensitive(document.getElementById('issueInput').value)
+        : document.getElementById('issueInput').value;
+      buildPetition();
+      switchTab('dilekce');
+    }
+
+    function showStage(idx) {
+      const btns = document.querySelectorAll('.stage-btn');
+      btns.forEach((b, i) => {
+        b.className = i === idx
+          ? "stage-btn p-4 rounded-lg border-2 border-slate-900 bg-slate-50 text-left"
+          : "stage-btn p-4 rounded-lg border border-slate-200 hover:border-slate-400 text-left";
+      });
+      document.getElementById('stageDetail').innerHTML = `<div class="font-bold text-slate-900">${STAGES[idx].title}</div><p class="text-slate-700">${STAGES[idx].body}</p>`;
+    }
+
+    function buildPetition() {
+      const type = document.getElementById('petType').value;
+      const city = (document.getElementById('petCity').value || "[İL/İLÇE]").toUpperCase();
+      const date = document.getElementById('petDate').value || "[OLAY TARİHİ]";
+      const summary = document.getElementById('petSummary').value || "[Olayı tarih ve sırasıyla kısaca yazınız.]";
+      const evidence = document.getElementById('petEvidence').value || "[Dekont, mesaj, tutanak vb.]";
+
+      const headers = {
+        sucduyuru: `${city} CUMHURİYET BAŞSAVCILIĞINA`,
+        dolandiricilik: `${city} CUMHURİYET BAŞSAVCILIĞINA\n(Bilişim / Dolandırıcılık Suçları)`,
+        kira: `MUHATAP / İLGİLİ MAKAMA\n(Kira ve Tahliye Talebine Cevap Taslağı)`,
+        tuketici: `${city} TÜKETİCİ HAKEM HEYETİ BAŞKANLIĞINA`
+      };
+
+      const text = `${headers[type]}
+
+BAŞVURAN / ŞİKAYETÇİ : [AD SOYAD]
+T.C. KİMLİK NO       : [T.C. NO]
+ADRES                : [AÇIK ADRES]
+İLETİŞİM             : [TELEFON]
+
+KONU                 : ${date} tarihli olaya ilişkin başvuru / açıklama taslağıdır.
+
+AÇIKLAMALAR:
+1. ${summary}
+
+2. İşbu başvuru bilgilendirme ve taslak amaçlı hazırlanmış olup ilgili yasal mevzuat ve deliller çerçevesinde gereğinin yapılmasını talep ediyorum.
+
+DELİLLER             : ${evidence}
+
+SONUÇ VE İSTEM       : Yukarıda arz ve izah edilen nedenlerle, gerekli incelemenin yapılarak yasal işlemlere başlanmasını saygılarımla arz ve talep ederim.
+
+                                                Tarih: ${new Date().toLocaleDateString('tr-TR')}
+                                                İmza : [AD SOYAD]`;
+
+      document.getElementById('petOutput').textContent = text;
+    }
+
+    function copyPetition() {
+      navigator.clipboard.writeText(document.getElementById('petOutput').textContent);
+      alert("Taslak dilekçe panoya kopyalandı.");
+    }
+
+    function calculateDeadline() {
+      const start = document.getElementById('calcDate').value;
+      const days = parseInt(document.getElementById('calcDays').value, 10);
+      if (!start) { alert("Lütfen tebliğ / öğrenme tarihini seçin."); return; }
+      const d = new Date(start + "T12:00:00");
+      d.setDate(d.getDate() + days);
+      const formatted = d.toLocaleDateString('tr-TR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      const res = document.getElementById('calcResult');
+      res.classList.remove('hidden');
+      res.innerHTML = `<strong>Tahmini Son Gün:</strong> ${formatted} (${days} takvim günü sonrası).<br><span class="text-xs">Not: Resmî tatil/hafta sonu uzamaları için e-Devlet/UYAP üzerinden teyit ediniz.</span>`;
+    }
+
+    // Başlangıç ayarları
+    showStage(0);
+    buildPetition();
+  </script>
+</body>
+</html>
